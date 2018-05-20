@@ -30,7 +30,7 @@ type
 
   public
 
-    function ReadByte(): Int32; inline;
+    function ReadByte(): Int32;
     procedure WriteByte(b: Byte); inline;
   end;
 

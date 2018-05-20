@@ -123,24 +123,45 @@ function TPkcs7Padding.PadCount(input: TCryptoLibByteArray): Int32;
 var
   countAsByte: Byte;
   count, i: Int32;
+  failed: Boolean;
 begin
-  countAsByte := input[System.Length(input) - 1];
-  count := countAsByte;
+  // countAsByte := input[System.Length(input) - 1];
+  // count := countAsByte;
+  //
+  // if ((count < 1) or (count > System.Length(input))) then
+  // begin
+  // raise EInvalidCipherTextCryptoLibException.CreateRes(@SCorruptedPadBlock);
+  // end;
+  //
+  // for i := 2 to count do
+  // begin
+  // if (input[System.Length(input) - i] <> countAsByte) then
+  // begin
+  // raise EInvalidCipherTextCryptoLibException.CreateRes(@SCorruptedPadBlock);
+  // end;
+  // end;
+  //
+  // result := count;
 
-  if ((count < 1) or (count > System.Length(input))) then
+  count := input[System.Length(input) - 1];
+  countAsByte := Byte(count);
+
+  // constant time version
+  failed := ((count > System.Length(input)) or (count = 0));
+
+  for i := 0 to System.Pred(System.Length(input)) do
+  begin
+    failed := failed or ((System.Length(input) - i <= count) and
+      (input[i] <> countAsByte));
+  end;
+
+  if (failed) then
   begin
     raise EInvalidCipherTextCryptoLibException.CreateRes(@SCorruptedPadBlock);
   end;
 
-  for i := 2 to count do
-  begin
-    if (input[System.Length(input) - i] <> countAsByte) then
-    begin
-      raise EInvalidCipherTextCryptoLibException.CreateRes(@SCorruptedPadBlock);
-    end;
-  end;
-
   result := count;
+
 end;
 
 end.
