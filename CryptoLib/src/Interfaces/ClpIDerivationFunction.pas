@@ -22,7 +22,7 @@ unit ClpIDerivationFunction;
 interface
 
 uses
-  HlpIHash,
+  ClpIDigest,
   ClpIDerivationParameters,
   ClpCryptoLibTypes;
 
@@ -36,12 +36,12 @@ type
 
     procedure Init(const parameters: IDerivationParameters);
 
-    function GetDigest(): IHash;
+    function GetDigest(): IDigest;
 
     /// <value>
     /// return the message digest used as the basis for the function
     /// </value>
-    property Digest: IHash read GetDigest;
+    property Digest: IDigest read GetDigest;
 
     /// <exception cref="EDataLengthCryptoLibException" />
     /// <exception cref="EArgumentCryptoLibException" />

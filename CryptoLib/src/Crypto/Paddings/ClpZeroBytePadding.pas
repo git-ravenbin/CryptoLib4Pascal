@@ -28,6 +28,10 @@ uses
   ClpCryptoLibTypes;
 
 type
+
+  /// <summary>
+  /// A padder that adds Null byte padding to a block.
+  /// </summary>
   TZeroBytePadding = class sealed(TInterfacedObject, IZeroBytePadding,
     IBlockCipherPadding)
 
