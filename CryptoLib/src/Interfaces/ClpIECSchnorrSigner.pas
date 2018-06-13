@@ -22,46 +22,21 @@ unit ClpIECSchnorrSigner;
 interface
 
 uses
-  ClpICipherParameters,
+  ClpISigner,
+  ClpIECPublicKeyParameters,
   ClpIECPrivateKeyParameters,
   ClpBigInteger,
   ClpCryptoLibTypes;
 
 type
-  IECSchnorrSigner = interface(IInterface)
+  IECSchnorrSigner = interface(ISigner)
     ['{A941F9C5-81BE-4F0D-9294-2488C21035E3}']
 
-    function GetAlgorithmName: String;
-    property AlgorithmName: String read GetAlgorithmName;
+    function Do_Sign(const pv_key: IECPrivateKeyParameters;
+      const k: TBigInteger): TCryptoLibByteArray;
 
-    procedure Init(forSigning: Boolean; const parameters: ICipherParameters);
-
-    /// <summary>
-    /// update the internal digest with the byte b
-    /// </summary>
-    procedure Update(input: Byte);
-
-    /// <summary>
-    /// update the internal digest with the byte array in
-    /// </summary>
-    procedure BlockUpdate(input: TCryptoLibByteArray; inOff, length: Int32);
-
-    /// <summary>
-    /// Generate a signature for the message we've been loaded with using the
-    /// key we were initialised with.
-    /// </summary>
-    function GenerateSignature(): TCryptoLibByteArray;
-
-    /// <returns>
-    /// true if the internal state represents the signature described in the
-    /// passed in array.
-    /// </returns>
-    function VerifySignature(signature: TCryptoLibByteArray): Boolean;
-
-    /// <summary>
-    /// Reset the internal state
-    /// </summary>
-    procedure Reset();
+    function Do_Verify(const pu_key: IECPublicKeyParameters;
+      sig: TCryptoLibByteArray): Boolean;
 
     /// <summary>
     /// <para>
@@ -78,7 +53,7 @@ type
     /// <param name="k">
     /// known random number
     /// </param>
-    function Sign_K(const pv_key: IECPrivateKeyParameters;  const k: TBigInteger)
+    function Sign_K(const pv_key: IECPrivateKeyParameters; const k: TBigInteger)
       : TCryptoLibByteArray;
 
   end;
