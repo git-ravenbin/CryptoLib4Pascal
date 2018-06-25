@@ -30,7 +30,8 @@ type
 
   public
     class function Decode(const Hex: String): TCryptoLibByteArray; static;
-    class function Encode(Input: TCryptoLibByteArray): String; static;
+    class function Encode(Input: TCryptoLibByteArray; UpperCase: Boolean = True)
+      : String; static;
   end;
 
 implementation
@@ -39,12 +40,18 @@ implementation
 
 class function THex.Decode(const Hex: String): TCryptoLibByteArray;
 begin
-  result := TBase16.Decode(Hex);
+  result := SbpBase16.TBase16.Decode(Hex);
 end;
 
-class function THex.Encode(Input: TCryptoLibByteArray): String;
+class function THex.Encode(Input: TCryptoLibByteArray;
+  UpperCase: Boolean): String;
 begin
-  result := TBase16.EncodeUpper(Input);
+  case UpperCase of
+    True:
+      result := SbpBase16.TBase16.EncodeUpper(Input);
+    False:
+      result := SbpBase16.TBase16.EncodeLower(Input);
+  end;
 end;
 
 end.
