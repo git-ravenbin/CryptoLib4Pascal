@@ -23,8 +23,7 @@ interface
 
 uses
   ClpIECInterface,
-  ClpBigInteger,
-  ClpCryptoLibTypes;
+  ClpBigInteger;
 
 type
   ISecP256K1LookupTable = Interface(IECLookupTable)
