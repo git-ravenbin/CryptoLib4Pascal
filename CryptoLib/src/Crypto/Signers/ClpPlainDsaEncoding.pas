@@ -23,7 +23,6 @@ interface
 
 uses
   Math,
-  ClpIDerInteger,
   ClpBigInteger,
   ClpIDsaEncoding,
   ClpIPlainDsaEncoding,

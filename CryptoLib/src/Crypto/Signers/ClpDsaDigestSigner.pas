@@ -40,9 +40,9 @@ uses
 resourcestring
   SPrivateKey = 'Signing Requires Private Key.';
   SPublicKey = 'Verification Requires Public Key.';
-  SDSaDigestSignerNotInitializedForSignatureGeneration =
+  SDsaDigestSignerNotInitializedForSignatureGeneration =
     'DSADigestSigner not Initialized for Signature Generation.';
-  SDSaDigestSignerNotInitializedForVerification =
+  SDsaDigestSignerNotInitializedForVerification =
     'DSADigestSigner not Initialized for Verification';
   SEncodingError = 'Unable to Encode Signature';
 
@@ -137,7 +137,7 @@ begin
   if ((not FforSigning)) then
   begin
     raise EInvalidOperationCryptoLibException.CreateRes
-      (@SDSaDigestSignerNotInitializedForSignatureGeneration);
+      (@SDsaDigestSignerNotInitializedForSignatureGeneration);
   end;
 
   System.SetLength(hash, Fdigest.GetDigestSize);
@@ -168,7 +168,6 @@ begin
   begin
     Result := Default (TBigInteger);
   end;
-
 end;
 
 procedure TDsaDigestSigner.Init(forSigning: Boolean;
@@ -222,7 +221,7 @@ begin
   if (FforSigning) then
   begin
     raise EInvalidOperationCryptoLibException.CreateRes
-      (@SDSaDigestSignerNotInitializedForVerification);
+      (@SDsaDigestSignerNotInitializedForVerification);
   end;
 
   System.SetLength(hash, Fdigest.GetDigestSize);
